@@ -12,12 +12,15 @@ import streamlit.components.v1 as components
 # ==========================================
 # 1. 核心配置 & 状态初始化
 # ==========================================
+# 尝试获取密码，如果获取不到直接报错提示，而不是使用硬编码的备用密码
 try:
     OXYLABS_USER = st.secrets["OXYLABS_USER"]
     OXYLABS_PASS = st.secrets["OXYLABS_PASS"]
 except Exception:
-    OXYLABS_USER = "gusum_o1doS"
-    OXYLABS_PASS = "Mlp521+++___"
+    st.error("❌ 未检测到 Secrets 配置！")
+    st.info("如果是本地运行，请在 .streamlit/secrets.toml 中配置账号密码。")
+    st.info("如果是云端部署，请在后台 Settings -> Secrets 中配置。")
+    st.stop() # 强制停止运行，防止报错
 
 # --- 初始化 Session State (用于持久化数据，解决点击下载刷新问题) ---
 if 'data_result' not in st.session_state:

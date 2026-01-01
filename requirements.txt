@@ -1,4 +1,6 @@
 streamlit
-pandas
 requests
 beautifulsoup4
+pandas
+Pillow
+XlsxWriter
